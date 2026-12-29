@@ -1,11 +1,9 @@
-<!DOCTYPE html><html lang="it" oncontextmenu="return false"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radio IAMA — Chi l'ascolta l'Ama (LIVE 3D)</title><script src="./hls.min.js"></script>
-<style>*{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;background:#05040a;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}canvas{position:fixed;inset:0;z-index:0}.panel{position:relative;z-index:2;text-align:center;background:rgba(12,9,22,.75);border:1.5px solid #22d3ee;border-radius:28px;padding:32px 42px;backdrop-filter:blur(16px);max-width:440px;width:90%}h1{margin:0 0 6px;font-size:32px;background:linear-gradient(90deg,#22d3ee,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}p{margin:0 0 20px;color:#cbd5e1}button{background:linear-gradient(135deg,#06b6d4,#c026d3);border:none;color:#fff;font-weight:800;font-size:16px;padding:15px 34px;border-radius:999px;cursor:pointer}</style>
-</head><body><canvas id="c"></canvas><div class="panel"><h1>📻 RADIO IAMA</h1><p id="st">Connessione allo studio...</p><button id="btn" onclick="tp()">▶ ASCOLTA IN DIRETTA 3D</button><audio id="au" controlsList="nodownload"></audio></div>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Radio IAMA — Diretta Live</title>
+<style>body{margin:0;background:#05040a;color:#22d3ee;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}</style>
+</head><body><div><h2>📻 RADIO IAMA — Connessione allo studio...</h2><p id="m">Attendere un istante</p></div>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d'),au=document.getElementById('au'),b=document.getElementById('btn'),st=document.getElementById('st');
-let w,h,t=0,hls,streamUrl='';function rz(){w=c.width=innerWidth;h=c.height=innerHeight}onresize=rz;rz();
-fetch('./stream.json?t='+Date.now()).then(r=>r.json()).then(d=>{streamUrl=d.url;st.textContent=streamUrl?'Chi l\'ascolta l\'Ama • Diretta 24/7':'Studio attualmente offline — Riprova tra poco'});
-function tp(){if(!streamUrl)return;if(!hls){if(Hls.isSupported()){hls=new Hls({liveSyncDurationCount:4,liveMaxLatencyDurationCount:10,maxBufferLength:30,fragLoadingMaxRetry:10,manifestLoadingMaxRetry:10});hls.loadSource(streamUrl+'/hls/radio.m3u8');hls.attachMedia(au);hls.on(Hls.Events.MANIFEST_PARSED,()=>{au.play();b.textContent='⏸ IN ONDA LIVE'})}else{au.src=streamUrl+'/hls/radio.m3u8';au.play();b.textContent='⏸ IN ONDA LIVE'}return}if(au.paused){au.play();b.textContent='⏸ IN ONDA LIVE'}else{au.pause();b.textContent='▶ ASCOLTA IN DIRETTA 3D'}}
-function dr(){t+=0.022;x.fillStyle='rgba(5,4,10,0.22)';x.fillRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(w,h)*0.27;for(let i=0;i<96;i++){const a=(i/96)*Math.PI*2+t,m=au.paused?0.15:0.35+0.25*Math.sin(t*4+i);x.beginPath();x.arc(cx+Math.cos(a)*(R+m*95)*Math.cos(t*0.45),cy+Math.sin(a)*(R+m*95)*Math.sin(t*0.35+0.9),2.5+m*7,0,Math.PI*2);x.fillStyle=i%2?'#22d3ee':'#e879f9';x.fill()}requestAnimationFrame(dr)}dr();
+fetch('./stream.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  if(d.url){ window.location.replace(d.url + '/player.html'); }
+  else { document.getElementById('m').textContent='Studio attualmente offline. Riprova tra poco.'; }
+});
 </script></body></html>
