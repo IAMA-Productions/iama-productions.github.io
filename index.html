@@ -1,21 +1,9 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Radio IAMA — Diretta Live</title>
 <style>body{margin:0;background:#05040a;color:#22d3ee;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}.spin{width:38px;height:38px;border:4px solid #1e1b2e;border-top-color:#e879f9;border-radius:50%;margin:0 auto 14px;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}</style>
-</head><body><div><div class="spin"></div><h2>📻 RADIO IAMA — Sintonizzazione studio...</h2><p id="m">Connessione al segnale in corso...</p></div>
+</head><body><div><div class="spin"></div><h2>📻 RADIO IAMA — Apertura Player 3D...</h2><p id="m">Connessione allo studio...</p></div>
 <script>
-async function go(){
-  const r = await fetch('./stream.json?t='+Date.now()).then(x=>x.json()).catch(()=>({}));
-  if(!r.url){ document.getElementById('m').textContent='Studio attualmente offline. Riprova tra poco.'; return; }
-  const target = r.url + '/player.html';
-  let tentativo = 0;
-  while(true){
-    tentativo++;
-    try{
-      const res = await fetch(r.url + '/hls/radio.m3u8', {cache:'no-store'});
-      if(res.ok){ window.location.replace(target); return; }
-    }catch(e){}
-    document.getElementById('m').textContent = 'Attesa propagazione segnale globale (' + tentativo + ')...';
-    await new Promise(ok=>setTimeout(ok, 2500));
-  }
-}
-go();
+fetch('./stream.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  if(d.url){ setTimeout(()=>window.location.replace(d.url + '/player.html'), 1200); }
+  else { document.getElementById('m').textContent='Studio attualmente offline. Riprova tra poco.'; }
+});
 </script></body></html>
